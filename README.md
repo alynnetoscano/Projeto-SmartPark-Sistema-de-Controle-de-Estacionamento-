@@ -8,7 +8,7 @@ Sistema de terminal que controla entrada e saída de veículos, ocupação das v
 ## Integrantes
 - Alynne Toscano Vasconcelos
 - Gustavo de Oliveira Cavalcante
-- Matheus Alves Azevedo Calvalcanti Machado
+- Matheus Alves Azevedo Cavalcanti Machado
 
 ## Funcionalidades
 - Registrar entrada de veículo (bloqueia quando lotado)
