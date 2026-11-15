@@ -7,7 +7,7 @@ Sistema de terminal que controla entrada e saída de veículos, ocupação das v
 
 ## Integrantes
 - Alynne Toscano Vasconcelos
-- Gustavo Oliveira Calvalcante
+- Gustavo de Oliveira Cavalcante
 - Matheus Alves Azevedo Calvalcanti Machado
 
 ## Funcionalidades
@@ -22,7 +22,7 @@ Sistema de terminal que controla entrada e saída de veículos, ocupação das v
 ## Requisitos
 - Python 3.15.2 ou superior (usa `match...case`)
 - Nenhuma biblioteca externa
-- Utilizei professor a versão 3.15.2gi
+- Utilizei professor a versão 3.15.2
 
 ## Como executar
 ```bash
