@@ -7,7 +7,7 @@ Sistema de terminal que controla entrada e saída de veículos, ocupação das v
 
 ## Integrantes
 - Alynne Toscano Vasconcelos
-- Gustavo Oliveira Calvalcante
+- Gustavo de Oliveira Cavalcante
 - Matheus Alves Azevedo Calvalcanti Machado
 
 ## Funcionalidades
