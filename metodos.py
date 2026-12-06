@@ -24,11 +24,17 @@ def remover_veiculo(placa):
 def inserir_movimentacao(placa, entrada, saida, valor):
     cnn = abrir()
     cursor = cnn.cursor()
-    cursor.execute("SELECT modelo FROM veiculos WHERE placa = %s LIMIT 1", (placa,))
+    sql = "SELECT modelo FROM veiculos WHERE placa = %s"
+    cursor.execute(sql, (placa,))
     linha = cursor.fetchone()
-    modelo = linha[0] if linha else ""
+
+    if linha == None:
+        modelo = ""
+    else:
+        modelo = linha[0]
     sql = "INSERT INTO movimentacoes (placa, modelo, entrada, saida, valor) VALUES (%s, %s, %s, %s, %s)"
-    cursor.execute(sql, (placa, modelo, entrada, saida, valor))
+    valores = (placa, modelo, entrada, saida, valor)
+    cursor.execute(sql, valores)
     cnn.commit()
     cursor.close()
     cnn.close()
