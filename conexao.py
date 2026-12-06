@@ -6,7 +6,7 @@ def conectar():
         return mysql.connector.connect(
             host="localhost",
             user="root",
-            password="alynnegirassol19@",
+            password="",
             port=3306,
             database="db_smartpark"
         )
