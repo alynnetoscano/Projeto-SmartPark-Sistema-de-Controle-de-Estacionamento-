@@ -19,7 +19,7 @@ def consultar_vagas(ocupadas):
     print(f"Capacidade total: {CAPACIDADE_MAXIMA}")
     print(f"Vagas ocupadas: {ocupadas}")
     print(f"Vagas disponiveis: {disponiveis}")
-    print(f"Taxa de ocupção: {percentual:.0f}%")
+    print(f"Taxa de ocupação: {percentual:.0f}%")
     print(f"Situação: {situacao}")
     print("=======================================")
 

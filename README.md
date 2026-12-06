@@ -1,8 +1,8 @@
-<<<<<<< HEAD
-# Projeto-SmartPark-Sistema-de-Controle-de-Estacionamento-
+
+# Projeto-SmartPark-Sistema-de-Controle-de-Estacionamento-Atualizado 2.0
 # SmartPark — Sistema de Controle de Estacionamento
 
-Projeto Fase 01 da disciplina **Programação Estruturada em Python**.
+Projeto Fase 02 da disciplina **Programação Estruturada em Python**.
 Sistema de terminal que controla entrada e saída de veículos, ocupação das vagas, cobrança e faturamento.
 
 ## Integrantes
@@ -25,27 +25,15 @@ Sistema de terminal que controla entrada e saída de veículos, ocupação das v
 - Utilizei professor a versão 3.15.2
 
 ## Como executar
-```bash
+bash
 git clone https://github.com/alynnetoscano/Projeto-SmartPark-Sistema-de-Controle-de-Estacionamento-.git
 cd smartpark-python
 python main.py
-```
-
-## Estrutura
-| Arquivo | Responsabilidade |
-|---|---|
-| `main.py` | Menu principal e controle da execução (guarda contadores e faturamento) |
-| `movimentacao.py` | Regras de entrada e saída de veículos |
-| `financeiro.py` | Cálculos de cobrança e faturamento |
-| `relatorios.py` | Exibição de relatórios |
-| `config.py` | Constantes do sistema |
+  Executar arquivo SQL, escolha db_smartparkatualizado.sql e aperte F9. 
+  Confira no conexao.py se usuário, senha e nome do banco são os do seu MySQL.
 
 ## Configurações
 20 vagas · R$ 5,00/hora · 06h às 22h · permanência mínima de 1 hora.
-=======
-# SmartPark — Sistema de Controle de Estacionamento
-
-Projeto da **Fase 01** da disciplina de Programação Estruturada em Python.
 
 ## Objetivo
 
@@ -53,19 +41,20 @@ Controlar entradas e saídas de veículos, a ocupação das vagas e o faturament
 
 ## Funcionalidades
 
-- Registrar entrada de veículos, respeitando o limite de 20 vagas.
-- Registrar saída com permanência inteira e positiva.
-- Calcular cobrança de R$ 5,00 por hora, com permanência mínima de uma hora.
-- Consultar vagas ocupadas, disponíveis e percentual de ocupação.
-- Consultar faturamento acumulado e média por saída.
-- Exibir relatório de movimentações.
-- Mostrar tabela de preços de 1 a 5 horas.
-- Encerrar com resumo de entradas, saídas e faturamento.
+- Registrar entrada de veículo (bloqueia quando lotado) e salvar placa e modelo no banco
+- Registrar saída com cálculo de cobrança e comprovante
+- Ao sair, o veículo é removido da tabela veiculos e a passagem fica guardada em movimentacoes
+- Consultar vagas disponíveis e os veículos estacionados agora
+- Consultar faturamento, nº de saídas e valor médio
+- Relatório de movimentações (lido do banco de dados)
+- Tabela de preços (simulação de 1 a 5 horas)
+- Encerramento com resumo final
 
 ## Requisitos
 
 - Python **3.10 ou superior**.
 - Nenhuma biblioteca externa é necessária.
+- Antes de executar, importe o banco no HeidiSQL: Arquivo >
 
 ## Como executar
 
@@ -76,11 +65,7 @@ Controlar entradas e saídas de veículos, a ocupação das vagas e o faturament
 5. Abra `main.py` e escolha **Run 'main'**.
 
 Ou, com o terminal aberto na pasta do projeto:
-
-```bash
 python main.py
-```
-
 Em alguns computadores Windows, também funciona `py main.py`.
 
 ## Organização dos arquivos
@@ -93,13 +78,14 @@ Em alguns computadores Windows, também funciona `py main.py`.
 - `README.md` — documentação do projeto.
 - `.gitignore` — arquivos que não precisam ser publicados.
 
-## Configuração e observações
+## Estrutura
+ `main.py` - Menu principal e controle da execução (guarda contadores e faturamento) |
+`movimentacao.py` - Regras de entrada e saída de veículos |
+ `financeiro.py` -  Cálculos de cobrança e faturamento |
+ `relatorios.py` - Exibição de relatórios |
+`config.py` - Constantes do sistema |
+`metodos.py` - Comandos SQL (inserir, remover e consultar veículos e movimentações)
+ `conexao.py` -  Conexão com o MySQL |
+ `db_smartparkatualizado.sql` - Banco de dados `db_smartpark` (tabelas `veiculos` e `movimentacoes`) |
 
-- Capacidade: 20 vagas.
-- Tarifa: R$ 5,00 por hora.
-- Horário informado: 06h às 22h.
-- A aplicação não faz controle pelo relógio do computador.
-- Não registra placas nem horários individuais.
-- Os dados ficam na memória e são reiniciados quando o programa é aberto novamente.
 
->>>>>>> 8a0a5ec (subindo arquivos)

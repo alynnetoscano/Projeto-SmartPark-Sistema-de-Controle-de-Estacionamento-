@@ -1,6 +1,7 @@
 """Regras para entrada a saída dos veiculos."""
 
 from config import CAPACIDADE_MAXIMA
+from datetime import datetime
 
 
 def registrar_entrada(ocupadas):
@@ -28,3 +29,15 @@ def registrar_saida(ocupadas):
                 print("Tempo invalido! Informe pelo menos 1 hora.")
             else:
                 return horas
+
+
+def faturamento_total():
+    cnn = abrir()
+    cursor = cnn.cursor()
+
+    cursor.execute("SELECT COALESCE(SUM(valor), 0), COUNT(*) FROM movimentacoes")
+    total, qtd = cursor.fetchone()
+
+    cursor.close()
+    cnn.close()
+    return float(total), qtd
