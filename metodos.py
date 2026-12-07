@@ -1,4 +1,3 @@
-
 import conexao as c
 def abrir():
     return c.conectar()
@@ -24,11 +23,11 @@ def remover_veiculo(placa):
 def inserir_movimentacao(placa, entrada, saida, valor):
     cnn = abrir()
     cursor = cnn.cursor()
-    sql = "SELECT modelo FROM veiculos WHERE placa = %s"
+    sql = "SELECT modelo FROM veiculos WHERE placa = %s LIMIT 1"
     cursor.execute(sql, (placa,))
     linha = cursor.fetchone()
 
-    if linha == None:
+    if linha is None:
         modelo = ""
     else:
         modelo = linha[0]
@@ -47,7 +46,6 @@ def mostrar_veiculo():
         print(linha)
     cursor.close()
     cnn.close()
-
 
 def mostrar_movimentacao():
     cnn = abrir()

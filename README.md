@@ -25,8 +25,7 @@ Sistema de terminal que controla entrada e saída de veículos, ocupação das v
 - Utilizei professor a versão 3.15.2
 
 ## Como executar
-bash
-git clone https://github.com/alynnetoscano/Projeto-SmartPark-Sistema-de-Controle-de-Estacionamento-.git
+bash git clone https://github.com/alynnetoscano/Projeto-SmartPark-Sistema-de-Controle-de-Estacionamento-.git
 cd smartpark-python
 python main.py
   Executar arquivo SQL, escolha db_smartparkatualizado.sql e aperte F9. 

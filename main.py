@@ -28,7 +28,6 @@ VERMELHO = "\033[31m"
 VERDE = "\033[32m"
 NORMAL = "\033[0m"
 
-# FAIXA AMARELA DO TÍTULO
 def barra(texto):
     print("\n" + AMARELO + "\033[7m" + f" {texto} ".center(40) + NORMAL)
 
@@ -36,25 +35,21 @@ def barra(texto):
 def boas_vindas():
 
     barra("SMARTPARK")
-    print("     CONTROLE DE ESTACIONAMENTO")
+    print("CONTROLE DE ESTACIONAMENTO".center(40))
     nome = input("\nOlá, digite seu nome, por favor: ")
     print(f"\nOlá, {nome}! Seja bem-vindo(a) ao SmartPark!")
     print("Facilitando a sua rotina.")
 
     return nome
-
-# MENU PRINCIPAL
 def mostrar_menu(nome, ocupadas):
 
     disponiveis = CAPACIDADE_MAXIMA - ocupadas
 
-    barra("SMARTPARK")
+    barra("MENU PRINCIPAL")
     print(f"Usuário: {nome}")
-    print(VERMELHO + "\n       INFORMAÇÕES IMPORTANTES" + NORMAL)
     print(f"Horário: {HORA_ABERTURA:02d}h às {HORA_FECHAMENTO:02d}h")
     print(f"Vagas disponíveis: {disponiveis}")
-    print(f"Tarifa por hora: {formatar_reais(TARIFA_HORA)}")
-    print(AMARELO + "\n            MENU PRINCIPAL" + NORMAL)
+    print(f"Tarifa por hora: {formatar_reais(TARIFA_HORA)}\n")
     print("1 - Registrar entrada de veículo")
     print("2 - Registrar saída de veículo")
     print("3 - Consultar vagas disponíveis")
@@ -62,7 +57,6 @@ def mostrar_menu(nome, ocupadas):
     print("5 - Relatório de movimentações")
     print("6 - Consultar tabela de preços")
     print("0 - Encerrar sistema")
-
 
 # EXECUÇÃO PRINCIPAL PROFESSOR
 def executar():
@@ -116,7 +110,7 @@ def executar():
                                 print("Veículo não encontrado entre as entradas registradas.")
                     case 3:
                         rel.consultar_vagas(ocupadas)
-                        print("\nVeículos estacionados agora:")
+                        print("\nVeículos estacionados agora de placa:")
                         for placa in horarios_entrada:
                             print(placa)
 
@@ -126,13 +120,12 @@ def executar():
 
                     case 5:
                         rel.relatorio_movimentacoes(
-                            entradas,
-                            saidas,
-                            ocupadas,
-                            faturamento)
-                        rel.relatorio_movimentacoes(entradas, saidas, ocupadas, faturamento)
+                        entradas,
+                        saidas,
+                        ocupadas,
+                        faturamento,
+                                                  )
                         m.mostrar_movimentacao()
-
                     case 6:
                         mostrar_tabela_precos()
                     case 0:
