@@ -94,9 +94,10 @@ def executar():
                     case 2:
                         horas = movimentacao.registrar_saida(ocupadas)
                         if horas > 0:
-                            placa = input("Qual a placa do carro que vai sair?: \n")
-                            entrada = horarios_entrada.get(placa)
-                            if entrada is not None:
+                            placa = input("Qual a placa do carro que vai sair? : \n")
+
+                            if placa in horarios_entrada:
+                                entrada = horarios_entrada[placa]
                                 saida = datetime.now()
                                 valor = calcular_cobranca(horas)
                                 m.inserir_movimentacao(placa, entrada, saida, valor)
