@@ -90,7 +90,7 @@ def executar():
                             modelo = input("Qual o modelo do carro?: \n")
                             horarios_entrada[placa] = datetime.now()
                             m.inserir_veiculo(placa, modelo)
-
+                            print("Veículo de ", placa, "foi estacionado com sucesso! \n")
                     case 2:
                         horas = movimentacao.registrar_saida(ocupadas)
                         if horas > 0:
@@ -117,7 +117,7 @@ def executar():
 
                     case 4:
                         consultar_faturamento(faturamento, saidas)
-                        m.mostrar_movimentacao()
+
 
                     case 5:
                         rel.relatorio_movimentacoes(
